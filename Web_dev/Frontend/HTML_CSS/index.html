@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Apprentissage HTML/CSS - Simplifié</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>📚 Apprentissage HTML/CSS</h1>
+      <p>Structure simplifiée - Chapitre par chapitre</p>
+    </header>
+
+    <main>
+      <section class="instructions">
+        <h2>Comment apprendre ?</h2>
+        <p>
+          Étudie dans l'ordre, un chapitre par jour. Fais tous les exercices.
+        </p>
+        <p>Commence par le chapitre 1 et avance progressivement.</p>
+      </section>
+
+      <section class="chapitres">
+        <h2>Table des matières</h2>
+
+        <div class="chapitre">
+          <h3>1. Structure HTML</h3>
+          <p>Base, DOCTYPE, balises essentielles</p>
+          <a href="chapitres/01-structure-html.html" class="btn">Commencer</a>
+        </div>
+
+        <div class="chapitre">
+          <h3>2. Texte & Titres</h3>
+          <p>h1 à h6, p, strong, em, span</p>
+          <a href="chapitres/02-balises-texte.html" class="btn">Chapitre 2</a>
+        </div>
+
+        <div class="chapitre">
+          <h3>3. Liens & Images</h3>
+          <p>a, img, chemins, attributs</p>
+          <a href="chapitres/03-liens-images.html" class="btn">Chapitre 3</a>
+        </div>
+
+        <div class="chapitre">
+          <h3>4. Listes & Tableaux</h3>
+          <p>ul, ol, li, table, tr, td</p>
+          <a href="chapitres/04-listes-tableaux.html" class="btn">Chapitre 4</a>
+        </div>
+
+        <div class="chapitre">
+          <h3>5. Formulaires</h3>
+          <p>form, input, label, button</p>
+          <a href="chapitres/05-formulaires.html" class="btn">Chapitre 5</a>
+        </div>
+
+        <div class="chapitre">
+          <h3>6. Introduction CSS</h3>
+          <p>Sélecteurs, couleur, police</p>
+          <a href="chapitres/06-intro-css.html" class="btn">Chapitre 6</a>
+        </div>
+
+        <div class="chapitre">
+          <h3>7. Box Model</h3>
+          <p>margin, padding, border, width</p>
+          <a href="chapitres/07-box-model.html" class="btn">Chapitre 7</a>
+        </div>
+
+        <div class="chapitre">
+          <h3>8. Flexbox</h3>
+          <p>display: flex, align, justify</p>
+          <a href="chapitres/08-flexbox.html" class="btn">Chapitre 8</a>
+        </div>
+
+        <div class="chapitre">
+          <h3>9. CSS Grid</h3>
+          <p>display: grid, columns, rows</p>
+          <a href="chapitres/09-grid.html" class="btn">Chapitre 9</a>
+        </div>
+
+        <div class="chapitre">
+          <h3>10. Responsive</h3>
+          <p>Media queries, mobile-first</p>
+          <a href="chapitres/10-responsive.html" class="btn">Chapitre 10</a>
+        </div>
+      </section>
+
+      <section class="progression">
+        <h2>Ma progression</h2>
+        <div class="checklist">
+          <label><input type="checkbox" /> Chapitre 1 complété</label>
+          <label><input type="checkbox" /> Chapitre 2 complété</label>
+          <label><input type="checkbox" /> Chapitre 3 complété</label>
+          <label><input type="checkbox" /> Chapitre 4 complété</label>
+          <label><input type="checkbox" /> Chapitre 5 complété</label>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Apprentissage simplifié - Un chapitre par jour</p>
+    </footer>
+
+    <script>
+      // Sauvegarde la progression dans le localStorage
+      document
+        .querySelectorAll('input[type="checkbox"]')
+        .forEach((checkbox) => {
+          const saved = localStorage.getItem(
+            checkbox.parentElement.textContent.trim(),
+          );
+          if (saved === "true") checkbox.checked = true;
+
+          checkbox.addEventListener("change", function () {
+            localStorage.setItem(
+              this.parentElement.textContent.trim(),
+              this.checked,
+            );
+          });
+        });
+    </script>
+  </body>
+</html>
